@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <title>SWIFT — Your ride. Your way.</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">S</span> SWIFT</a>
+  <span class="tagline">Your ride. Your way.</span>
+  <button id="logoutBtn" class="ghost hidden">Log out</button>
+</header>
+
+<main>
+  <section id="authView" class="auth-wrap">
+    <div class="hero">
+      <p class="eyebrow">RIDE-HAILING • KITUI, KENYA</p>
+      <h1>Move around<br><em>your way.</em></h1>
+      <p class="muted">Book a ride, get picked up and reach your destination with SWIFT.</p>
+      <div class="feature-row"><span>● Local rides</span><span>● Cash option</span><span>● Driver partners</span></div>
+    </div>
+    <div class="panel auth-panel">
+      <div class="tabs">
+        <button class="tab active" data-auth="login">Sign in</button>
+        <button class="tab" data-auth="signup">Create account</button>
+      </div>
+      <form id="authForm">
+        <label id="nameLabel" class="hidden">Full name<input id="fullName" autocomplete="name" placeholder="Your name"></label>
+        <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></label>
+        <label id="roleLabel" class="hidden">I am a
+          <select id="role"><option value="passenger">Passenger</option><option value="driver">Driver</option></select>
+        </label>
+        <button class="primary full" id="authSubmit">Sign in</button>
+      </form>
+      <p class="small muted" id="authNote">Demo mode works without an account. Connect Supabase to enable secure accounts and shared rides.</p>
+      <button class="text-btn" id="demoBtn">Continue in demo mode</button>
+      <p id="authMessage" class="message" role="status"></p>
+    </div>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="welcome">
+      <div><p class="eyebrow">SWIFT • KITUI</p><h1 id="welcomeTitle">Good day.</h1><p class="muted" id="welcomeSubtitle">Where would you like to go?</p></div>
+      <span class="role-chip" id="roleChip">PASSENGER</span>
+    </div>
+
+    <section id="passengerView" class="dashboard hidden">
+      <div class="panel booking-panel">
+        <h2>Book a ride</h2>
+        <p class="muted small">Choose your pickup and destination on the map or use your current location.</p>
+        <label>Pickup location<input id="pickup" placeholder="e.g. Kitui town centre"></label>
+        <div class="inline-actions"><button id="locateBtn" class="secondary">Use my location</button><button id="pickPickupBtn" class="secondary">Choose on map</button></div>
+        <label>Destination<input id="destination" placeholder="Where are you going?"></label>
+        <button id="pickDestinationBtn" class="secondary">Choose destination on map</button>
+        <div class="fare-card"><span>Estimated distance</span><strong id="distance">— km</strong><span>Estimated fare</span><strong id="fare">KSh —</strong></div>
+        <label>Payment method<select id="payment"><option value="cash">Cash</option><option value="mpesa">M-Pesa (coming soon)</option></select></label>
+        <button id="requestRideBtn" class="primary full" disabled>Request a ride</button>
+        <p class="small muted">Fare estimate: KSh 150 base + KSh 27 per km. Final fare may differ after the trip.</p>
+        <p id="bookingMessage" class="message" role="status"></p>
+      </div>
+      <div class="panel map-panel"><div class="map-heading"><h2>Pickup & destination</h2><span class="small muted">Tap map to select</span></div><div id="map"></div></div>
+      <div class="panel"><h2>Your rides</h2><div id="passengerRides" class="ride-list"><p class="muted small">Your ride requests will appear here.</p></div></div>
+    </section>
+
+    <section id="driverView" class="dashboard hidden">
+      <div class="panel">
+        <h2>Driver centre</h2><p class="muted small">Demo driver mode. In a live launch, drivers must be verified by an administrator before accepting rides.</p>
+        <div class="driver-status"><span>Availability</span><button id="availabilityBtn" class="secondary">Go online</button></div>
+        <p id="driverMessage" class="message"></p>
+      </div>
+      <div class="panel"><h2>Available ride requests</h2><div id="driverRides" class="ride-list"><p class="muted small">No requests yet.</p></div></div>
+      <div class="panel"><h2>My trips</h2><div id="driverTrips" class="ride-list"><p class="muted small">Accepted trips will appear here.</p></div></div>
+    </section>
+
+    <section id="adminView" class="dashboard hidden">
+      <div class="panel"><h2>Admin overview</h2><p class="muted small">Demo overview. Secure admin access must be assigned in Supabase, never by trusting a browser setting.</p><div class="stats"><div><strong id="totalRides">0</strong><span>Total rides</span></div><div><strong id="pendingRides">0</strong><span>Pending</span></div><div><strong id="completedRides">0</strong><span>Completed</span></div></div></div>
+      <div class="panel"><h2>All ride requests</h2><div id="adminRides" class="ride-list"></div></div>
+    </section>
+  </section>
+</main>
+<footer>© <span id="year"></span> SWIFT • Kitui, Kenya <span>Prototype — not yet accepting real paid rides</span></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
