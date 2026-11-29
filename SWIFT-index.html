@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1f16">
+  <title>SWIFT — Your ride, your way</title>
+  <style>
+    :root { --green:#20c878; --dark:#0b1f16; --ink:#14251d; --muted:#64736b; --bg:#f4f7f5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:var(--dark); color:white; padding:22px 18px 28px; }
+    .wrap { max-width:760px; margin:auto; }
+    .brand { font-size:28px; font-weight:900; letter-spacing:2px; color:var(--green); }
+    header p { margin:8px 0 0; color:#d5e4dc; }
+    main { max-width:760px; margin:22px auto; padding:0 16px 36px; }
+    .panel { background:white; border-radius:18px; padding:20px; margin:14px 0; box-shadow:0 5px 20px #10251a0d; }
+    h1,h2 { margin-top:0; }
+    h2 { font-size:20px; }
+    .rides { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    button { border:0; border-radius:12px; padding:13px 10px; font-weight:700; cursor:pointer; }
+    .ride { background:#edf4ef; color:var(--ink); border:2px solid transparent; }
+    .ride.active { border-color:var(--green); background:#e4fff1; }
+    .primary { width:100%; background:var(--green); color:#062416; font-size:16px; margin-top:14px; }
+    label { display:block; font-weight:700; margin:14px 0 6px; }
+    input,select { width:100%; padding:13px; border:1px solid #d5dfd9; border-radius:10px; font-size:16px; background:white; }
+    .fare { font-size:28px; font-weight:900; color:#087a46; }
+    .note { color:var(--muted); font-size:13px; line-height:1.5; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tabs button { background:#edf4ef; }
+    .tabs button.active { background:var(--dark); color:white; }
+    @media(max-width:420px) { .rides { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="brand">SWIFT</div>
+    <p>Your ride, your way. Serving Kitui, Kenya.</p>
+  </div></header>
+  <main>
+    <section class="panel">
+      <h1>Book a ride</h1>
+      <p>Choose your ride type and enter your trip distance to estimate the fare.</p>
+      <div class="rides" role="group" aria-label="Ride type">
+        <button class="ride active" data-type="motorbike">🏍️<br>Motorbike</button>
+        <button class="ride" data-type="tuktuk">🛺<br>Tuk-Tuk</button>
+        <button class="ride" data-type="car">🚗<br>Car</button>
+      </div>
+      <label for="distance">Trip distance (km)</label>
+      <input id="distance" type="number" min="0.1" step="0.1" placeholder="e.g. 5">
+      <div style="margin-top:16px">Estimated fare</div>
+      <div class="fare" id="fare">KSh —</div>
+      <button class="primary" id="estimate">Calculate fare</button>
+      <p class="note">Estimates use the agreed SWIFT pricing: Motorbike KSh 50 up to 2.3 km, then KSh 27 per additional started kilometre; Tuk-Tuk is 75% and Car is 2× the motorbike rate. Final fare rounds to the nearest KSh 5. No peak pricing.</p>
+    </section>
+    <section class="panel">
+      <h2>SWIFT portals</h2>
+      <div class="tabs">
+        <button class="active" type="button">Passenger</button>
+        <button type="button" onclick="alert('Driver portal will be connected in the next build step.')">Driver</button>
+        <button type="button" onclick="alert('Admin access will be secured through Supabase before activation.')">Admin</button>
+      </div>
+      <p class="note">This is an initial downloadable interface preview. Sign-in, dispatch, GPS tracking, M-Pesa and live admin controls are not connected yet.</p>
+    </section>
+  </main>
+  <script>
+    let ride = 'motorbike';
+    document.querySelectorAll('.ride').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.ride').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); ride = btn.dataset.type;
+    }));
+    document.getElementById('estimate').addEventListener('click', () => {
+      const km = Number(document.getElementById('distance').value);
+      if (!Number.isFinite(km) || km <= 0) { alert('Enter a valid trip distance in kilometres.'); return; }
+      const extraKm = Math.ceil(Math.max(0, km - 2.3));
+      const motorbikeFare = 50 + extraKm * 27;
+      const multiplier = ride === 'tuktuk' ? 0.75 : ride === 'car' ? 2 : 1;
+      const fare = Math.round((motorbikeFare * multiplier) / 5) * 5;
+      document.getElementById('fare').textContent = 'KSh ' + fare.toLocaleString('en-KE');
+    });
+  </script>
+</body>
+</html>
